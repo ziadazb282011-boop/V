@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle, #1b2735 0%, #090a0f 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    touch-action: none;
+    position: relative; /* لتمكين النجوم المتحركة */
+}
+
+/* نجوم خلفية متحركة */
+.star {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle linear infinite;
+}
+
+@keyframes twinkle {
+    0% { transform: translateY(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+#ui-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 10; /* لضمان ظهور الـ UI فوق النجوم */
+}
+
+#score-board {
+    color: #fff;
+    font-size: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+#health-bar {
+    width: 100px;
+    height: 15px;
+    background: #444;
+    border-radius: 10px;
+    border: 2px solid #fff;
+}
+
+#health-fill {
+    width: 100%;
+    height: 100%;
+    background: #00ff00;
+    border-radius: 8px;
+    transition: width 0.3s;
+}
+
+#gameOver, #startScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 10, 25, 0.95);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 3px solid #00d4ff;
+    box-shadow: 0 0 20px #00d4ff;
+    z-index: 10;
+}
+
+button {
+    background: linear-gradient(45deg, #00d4ff, #0055ff);
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}

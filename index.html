@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تحدي الفضاء - اللعبة المتكاملة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="ui-container">
+        <div id="score-board">النقاط: 0</div>
+        <div id="health-bar"><div id="health-fill"></div></div>
+    </div>
+    
+    <div id="startScreen">
+        <h1>تحدي الفضاء</h1>
+        <p>تحرك بإصبع واحد وأطلق النار بلمس الشاشة بإصبع آخر!</p>
+        <button onclick="startGame()">ابدأ اللعب</button>
+    </div>
+
+    <div id="gameOver" style="display: none;">
+        <h1>تحطمت المركبة!</h1>
+        <p id="finalScore"></p>
+        <button onclick="resetGame()">إصلاح وإعادة محاولة</button>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <script src="game.js"></script>
+</body>
+</html>
